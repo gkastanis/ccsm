@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .status-dot-glow {
+    box-shadow: 0 0 6px 2px currentColor;
+  }
+}

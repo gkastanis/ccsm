@@ -1,0 +1,49 @@
+{
+  "name": "ccsm",
+  "version": "0.1.0",
+  "description": "Claude Code Session Monitor — real-time dashboard for watching what Claude Code is doing",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "ccsm": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start:ui": "node index.js --narrate --ui",
+    "build:dashboard": "cd dashboard && npm install && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gkastanis/ccsm.git"
+  },
+  "homepage": "https://github.com/gkastanis/ccsm#readme",
+  "bugs": {
+    "url": "https://github.com/gkastanis/ccsm/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "monitor",
+    "dashboard",
+    "session",
+    "jsonl",
+    "ai",
+    "developer-tools",
+    "observability"
+  ],
+  "author": "George Kastanis",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "chokidar": "^4.0.3",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.9"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "ParsedEvent",
+  "description": "Output of parseEvent() — a typed event extracted from a JSONL line.",
+  "type": "object",
+  "required": ["type", "rawType", "_raw"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["progress", "user", "assistant", "system", "file-history-snapshot", "queue-operation", "unknown"]
+    },
+    "rawType": { "type": "string" },
+    "uuid": { "type": ["string", "null"] },
+    "parentUuid": { "type": ["string", "null"] },
+    "sessionId": { "type": ["string", "null"] },
+    "timestamp": { "type": ["string", "null"] },
+    "slug": { "type": ["string", "null"] },
+    "_raw": { "type": "object" },
+    "progressType": { "type": ["string", "null"] },
+    "model": { "type": ["string", "null"] },
+    "content": {},
+    "usage": { "type": ["object", "null"] },
+    "subtype": { "type": ["string", "null"] },
+    "hookInfos": { "type": "array" },
+    "operation": { "type": ["string", "null"] },
+    "queueContent": { "type": ["string", "null"] }
+  }
+}

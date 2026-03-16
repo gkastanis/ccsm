@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "WebSocketMessage",
+  "description": "Envelope for all CCSM WebSocket messages (both server→client and client→server).",
+  "type": "object",
+  "required": ["type", "payload"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["state", "event", "narration", "analysis", "plan", "alert", "config", "config_update", "sessions", "session_switch", "session_reset"]
+    },
+    "payload": {
+      "description": "Payload shape varies by message type — see SessionSnapshot for 'state', ParsedEvent for 'event', etc."
+    }
+  }
+}

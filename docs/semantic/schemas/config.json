@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "CCSMConfig",
+  "description": "DefaultConfig schema from constants.js — all fields optional in ccsm.config.json.",
+  "type": "object",
+  "properties": {
+    "summarizer": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "batchTimeSec": { "type": "number", "default": 15 },
+        "batchEventCount": { "type": "number", "default": 5 },
+        "claude_binary": { "type": "string", "default": "claude" },
+        "model": { "type": "string", "default": "haiku" },
+        "max_call_timeout_seconds": { "type": "number", "default": 30 },
+        "context_window_events": { "type": "number", "default": 10 },
+        "analysisBatchInterval": { "type": "number", "default": 3 }
+      }
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "baseDir": { "type": "string", "default": "~/.claude/projects" },
+        "excludeSubagents": { "type": "boolean", "default": true },
+        "maxDiscoverResults": { "type": "number", "default": 10 },
+        "semanticDocsPath": { "type": "string", "default": "docs/semantic" },
+        "projectRoot": { "type": ["string", "null"], "default": null }
+      }
+    },
+    "cli": {
+      "type": "object",
+      "properties": {
+        "narrate": { "type": "boolean", "default": false },
+        "ui": { "type": "boolean", "default": false },
+        "open": { "type": "boolean", "default": false },
+        "discover": { "type": "boolean", "default": false }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "longRunningToolSec": { "type": "number", "default": 30 },
+        "largeOutputLines": { "type": "number", "default": 200 },
+        "contextWindowWarnPct": { "type": "number", "default": 80 },
+        "driftConfidenceMin": { "type": "number", "default": 0.5 },
+        "loopDetectionWrites": { "type": "number", "default": 3 },
+        "loopDetectionWindow": { "type": "number", "default": 15 }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "filterMode": { "type": "string", "enum": ["default", "verbose", "quiet"], "default": "default" },
+        "timestampFormat": { "type": "string", "default": "HH:mm:ss" },
+        "maxSummaryLen": { "type": "number", "default": 120 },
+        "port": { "type": "number", "default": 7337 },
+        "feedHistory": { "type": "number", "default": 20 }
+      }
+    }
+  }
+}
